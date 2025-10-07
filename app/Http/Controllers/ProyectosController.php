@@ -30,7 +30,9 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Proyectos::create($request->all());
+        return redirect('projects/')
+            ->with('success','Proyecto creado satisfactoriamente.');
     }
 
     /**
@@ -46,7 +48,8 @@ class ProyectosController extends Controller
      */
     public function edit(Proyectos $proyectos)
     {
-        //
+        $proyecto=Proyectos::find($id);
+        return view('projects/update',compact('proyecto'));
     }
 
     /**
