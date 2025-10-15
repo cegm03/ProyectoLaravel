@@ -8,3 +8,5 @@ Route::get('/', function () {
 });
 
 Route::resource('projects',ProyectosController::class);
+
+

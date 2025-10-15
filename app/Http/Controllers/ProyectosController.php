@@ -14,7 +14,7 @@ class ProyectosController extends Controller
     public function index()
     {
        $proyectos=DB::table('proyectos')->get();
-       return view('projects/index',['proyectos'=>$proyectos]);
+       return view('projects.index',['proyectos'=>$proyectos]);
     }
 
     /**
@@ -22,7 +22,7 @@ class ProyectosController extends Controller
      */
     public function create()
     {
-        return view('projects/new');
+        return view('projects.new');
     }
 
     /**
@@ -30,9 +30,14 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'descripcion' => 'required'
+        ]);
+
         Proyectos::create($request->all());
-        return redirect('projects/')
-            ->with('success','Proyecto creado satisfactoriamente.');
+
+        return redirect()->route('projects.index')->with('success', 'Proyecto creado correctamente.');
     }
 
     /**
@@ -46,25 +51,34 @@ class ProyectosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Proyectos $proyectos)
+    public function edit($id)
     {
-        $proyecto=Proyectos::find($id);
-        return view('projects/update',compact('proyecto'));
+        $proyecto=Proyectos::findOrFail($id);
+        return view('projects.update',compact('proyecto'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Proyectos $proyectos)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'nombre'=>'required|max:255',
+            'descripcion'=>'required'
+        ]);
+        $proyectos=Proyectos::findOrFail($id);
+        $proyectos->update($request->all());
+        return redirect('/projects')->with('success','Proyecto actualizado satisfactoriamente');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Proyectos $proyectos)
+    public function destroy($id)
     {
-        //
+        $proyecto=Proyectos::findOrFail($id);
+        $proyecto->delete();
+        return redirect('/projects')->with('success', 'Proyecto eliminado satisfactoriamente');
+
     }
 }
